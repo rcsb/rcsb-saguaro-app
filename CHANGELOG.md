@@ -2,6 +2,10 @@
 
 [Semantic Versioning](https://semver.org/)
 
+## [6.8.3] - 2026-12-01
+### Configuration
+- Group images URL -> ext ids
+
 ## [6.8.2] - 2026-11-16
 ### Configuration
 - Group images URL
