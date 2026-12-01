@@ -98,8 +98,20 @@ function structureImageDir(entryId: string): string {
     return "pdb/";
 }
 
+/**
+ * Id used in structure image file names on the CDN (lower-cased). PDB images are stored under
+ * extended PDB ids, so legacy 4-character PDB ids are converted (e.g. 4HHB -> pdb_00004hhb).
+ * Already-extended ids and CSM ids are returned unchanged.
+ * Keep in sync with getStructureImageId in rcsb-sierra src/utils.js
+ */
+function structureImageId(entryId: string): string {
+    const idLc = entryId.toLowerCase();
+    if(/^[1-9][a-z0-9]{3}$/.test(idLc)) return "pdb_0000" + idLc;
+    return idLc;
+}
+
 function memberImgUrl(ei: ItemFeaturesInterface, groupProvenanceId: GroupProvenanceId): string{
-    const prefix = resource.rcsb_cdn.url + structureImageDir(ei.entryId) + ei.entryId.toLowerCase();
+    const prefix = resource.rcsb_cdn.url + structureImageDir(ei.entryId) + structureImageId(ei.entryId);
     if(groupProvenanceId === GroupProvenanceId.ProvenanceMatchingDepositGroupId)
         return prefix + "_model-1.jpeg";
     return prefix + "_chain-" + ei.asymId + ".jpeg";
